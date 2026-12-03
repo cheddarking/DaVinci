@@ -13,3 +13,15 @@ playwright-report/
 .env.*
 !.env.example
 .DS_Store
+
+# Offline sandbox payloads are assembled locally, never tracked.
+.bundle-cache/
+.bundle-work/
+vendor/
+models/
+*.gguf
+*.whl
+*.zip
+*.tar.gz
+*.so
+*.so.*

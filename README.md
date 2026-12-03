@@ -2,7 +2,23 @@
 
 A stripped-down creative desktop studio inspired by Logen: chat on the left, artwork on the right. Built in **Python with NiceGUI and pywebview**, not Electron or TypeScript.
 
-**Status:** interface-only prototype. Responses are deterministic demos. Artwork consists of three bundled original SVG illustrations, not generated images. There is no model, image-generation engine, telemetry, or network API integration.
+**Status:** the desktop interface uses labelled demo responses and bundled sample artwork. A separate **CPU-only offline sandbox bundle** now includes a small real model and llama.cpp server for the next Pydantic AI integration task. The model is not yet connected to the app's demo adapter. No image-generation engine or telemetry is included.
+
+**License:** [MIT](LICENSE) for DaVinci's original code. Dependencies and the bundled model retain their [own licenses](THIRD_PARTY.md).
+
+## Upload to an offline training sandbox
+
+Start with **[START_HERE.md](START_HERE.md)**. The uploadable `dist/DaVinci-sandbox.zip` contains source, a checksum-verified Qwen3 0.6B Q4 model, a baseline CPU llama-server, offline Python wheels, and install/verification/test scripts. Target: Linux x86_64, glibc 2.35+, CPython 3.11 wheelhouse, small-memory CPU-only execution.
+
+Large payloads are deliberately **not tracked in git**. A normal GitHub source ZIP does not include them. Rebuild the full upload on a connected matching Linux machine:
+
+```bash
+uv sync --extra build --extra dev --extra agent
+uv run python scripts/bundle_offline.py --with-tests --with-agent
+uv run python scripts/build_sandbox.py
+```
+
+Inside the extracted upload, `python3 sandbox/check_model.py` tests actual inference without any pip installation. See START_HERE for editable installation and the Pydantic AI SDK check.
 
 ![DaVinci studio interface](docs/studio.png)
 

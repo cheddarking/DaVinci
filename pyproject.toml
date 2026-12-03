@@ -7,6 +7,8 @@ name = "davinci-studio"
 version = "0.1.0"
 description = "A lightweight Python desktop creative studio, ready for a Pydantic AI agent."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
   "nicegui[native]>=4.1.0,<5",
@@ -16,6 +18,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "playwright>=1.65.3,<2", "ruff>=0.14,<1"]
 build = ["pyinstaller>=6.16,<7", "pip>=25,<27"]
+agent = ["pydantic-ai-slim[openai]==2.78.0"]
 
 [project.scripts]
 davinci = "davinci.main:main"
@@ -25,6 +28,7 @@ packages = ["src/davinci"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100

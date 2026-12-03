@@ -9,15 +9,15 @@ You are working on **DaVinci**, a Python desktop creative studio built with **Ni
 The operator intentionally split the work into two tasks:
 
 1. Current task: standalone desktop interface, using explicitly labelled mock responses and sample artwork.
-2. **Your task:** integrate the Pydantic AI agent. No real agent is implemented yet.
+2. **Your task:** integrate the Pydantic AI agent. No real agent is integrated into the app yet; the separate SDK smoke check only verifies the environment.
 
 ## First steps
 
 1. Read README.md, docs/ARCHITECTURE.md, and docs/TESTING.md.
 2. Run the unit tests and UI smoke check before editing.
 3. Inspect `src/davinci/agent.py`, `state.py`, and `ui.py`.
-4. Confirm the desired model provider, model identifier, credentials source, and whether real image generation is part of this task. These decisions have **not** been made. Do not choose a paid service or make billable calls without approval.
-5. Consult the current official Pydantic AI docs for the installed version before implementing its APIs. Pin compatible dependencies and update `uv.lock`.
+4. For sandbox inference, use the bundled Qwen3 0.6B CPU model via `http://127.0.0.1:8001/v1`, model `davinci-local`, and placeholder key `local-only` if required by the SDK. Read `START_HERE.md`. The sandbox is Linux x86_64, no GPU, at most 4 GB RAM, and no external internet. Its offline PyPI mirror is available. This model is for integration testing, not a chosen production model. Production provider and real image generation still require operator decisions. No paid service calls without approval.
+5. The optional `agent` extra pins Pydantic AI 2.78.0. Use the installed package APIs and provided SDK smoke check; consult official docs when available. The final sandbox cannot fetch online documentation, so do not make that a prerequisite for running its tests.
 
 ## Existing integration seam
 
@@ -84,10 +84,10 @@ If image generation is approved, introduce a typed image-result event and a sepa
 
 ## Offline sandbox testing is mandatory
 
-The operator will test inside a sandbox with **no internet and no local AI model**. Read `docs/OFFLINE_TESTING.md` before implementing.
+The operator will test inside a **Linux x86_64 sandbox with no external internet, no GPU, and at most 4 GB RAM**. The upload bundle now supplies a small local model; the sandbox also has an offline PyPI mirror. Keep no-model fixture tests available as well. Read `START_HERE.md` and `docs/OFFLINE_TESTING.md` before implementing.
 
 - Provide an offline agent mode that runs the real Pydantic AI agent with `TestModel` or scripted `FunctionModel` callbacks and mocked external tools. Do not simply reuse `DemoAgent` and call that an agent test.
-- Block real model requests, require no API keys for offline imports, and support a fully blocked network.
+- Block real model requests in the no-model fixture suite and require no API keys for importing it. Keep opt-in local-inference tests separate, allowing loopback only with external egress blocked.
 - Include deterministic tests for tool calls, validation/retry, streaming, cancellation, follow-ups, isolation, and failure recovery.
 - Provide `pytest -m offline` and document a desktop launch command for the agent's offline test mode.
 - Extend and regenerate the matching-platform wheelhouse after adding dependencies, so all tests can install without downloads. Include any fixture files.

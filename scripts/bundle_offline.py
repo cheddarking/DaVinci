@@ -13,12 +13,47 @@ def main() -> None:
     parser.add_argument(
         "--with-tests", action="store_true", help="Include pytest and UI test tools"
     )
+    parser.add_argument(
+        "--with-agent", action="store_true", help="Include the Pydantic AI/OpenAI-compatible SDK"
+    )
     args = parser.parse_args()
     destination = ROOT / "dist" / "wheelhouse"
     destination.mkdir(parents=True, exist_ok=True)
-    source = f"{ROOT}[dev]" if args.with_tests else str(ROOT)
+    extras = []
+    if args.with_tests:
+        extras.append("dev")
+    if args.with_agent:
+        extras.append("agent")
+    source = f"{ROOT}[{','.join(extras)}]" if extras else str(ROOT)
+    requirements = destination / "requirements.txt"
+    export = [
+        "uv",
+        "export",
+        "--frozen",
+        "--no-hashes",
+        "--no-emit-project",
+        "--format",
+        "requirements-txt",
+        "--output-file",
+        "dist/wheelhouse/requirements.txt",
+    ]
+    for extra in extras:
+        export.extend(["--extra", extra])
+    subprocess.run(export, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     subprocess.run(
-        [sys.executable, "-m", "pip", "wheel", "--wheel-dir", str(destination), source],
+        [
+            sys.executable,
+            "-m",
+            "pip",
+            "wheel",
+            "--constraint",
+            str(requirements),
+            "--wheel-dir",
+            str(destination),
+            "hatchling>=1.27",
+            "editables>=0.5",
+            source,
+        ],
         check=True,
     )
     print(f"Offline wheels: {destination}")

@@ -1,6 +1,11 @@
-# Testing inside a sandbox without a model or internet
+# Offline sandbox testing
 
-The sandbox can test application and agent orchestration. It cannot establish model quality, reasoning ability, prompt adherence, or real-provider compatibility without a real model.
+There are now two complementary paths:
+
+1. **Deterministic, no-model tests:** TestModel/FunctionModel plus fake tools exercise agent orchestration without inference.
+2. **Opt-in local-model tests:** the full upload ZIP includes a real CPU-only Qwen3 0.6B Q4 model and llama.cpp server. `sandbox/check_model.py` verifies inference, streaming, and a forced tool round trip; `--with-agent` also tests a simple real Pydantic AI request. These environment smoke checks do not implement the app's future agent.
+
+See `START_HERE.md` for the complete upload/install/run sequence and platform limits. The default CPU model is an integration target, not evidence of production-level reasoning or autonomous tool choice.
 
 ## Current interface
 
@@ -13,7 +18,7 @@ The next AI must exercise the **real Pydantic AI Agent**, replacing only its mod
 - **TestModel:** schema-driven tool execution and structured-output integration checks.
 - **FunctionModel:** deterministic scripted tool choices, arguments, text, and error/retry scenarios. Supply a `stream_function` for streaming tests.
 - **Agent.override:** inject the test model, dependencies, and toolsets into the same production agent.
-- Set `pydantic_ai.models.ALLOW_MODEL_REQUESTS = False` in the offline test configuration. Also run with network egress blocked: this flag blocks model requests, not arbitrary HTTP inside tools.
+- Set `pydantic_ai.models.ALLOW_MODEL_REQUESTS = False` for the deterministic no-model suite. The separately opted-in local-inference suite must allow model requests **only to the loopback server**. Keep external egress blocked in both cases: this flag alone does not constrain arbitrary HTTP inside tools.
 - Never initialize provider clients or require a dummy API key just to import the offline test path.
 - Fake image, search, filesystem, and other external tools deliberately. Model substitution alone does not mock tools. Use temporary, sandbox-owned directories for file tests.
 - Keep the current UI demo distinct from the future **offline agent test mode**. The latter must run through Pydantic AI, not bypass it.
@@ -40,8 +45,8 @@ Required next-task commands should include `pytest -m offline` and a documented 
 Prepare dependencies on an internet-connected machine with the **same OS, CPU architecture, and Python version** as the sandbox:
 
 ```bash
-uv sync --extra build --extra dev
-uv run python scripts/bundle_offline.py --with-tests
+uv sync --extra build --extra dev --extra agent
+uv run python scripts/bundle_offline.py --with-tests --with-agent
 ```
 
 Copy the repository and `dist/wheelhouse/` into the sandbox. Python itself must already be installed. Then:
