@@ -122,7 +122,7 @@ class Studio:
         else:
             with ui.column().classes("page settings-page"):
                 ui.label("Keep it simple.").classes("page-title")
-                ui.label("A lightweight desktop studio, ready for its next chapter.").classes(
+                ui.label("A lightweight creative desktop studio.").classes(
                     "page-description"
                 )
                 for title, text in (
@@ -140,11 +140,6 @@ class Studio:
                         "Desktop mode",
                         "NiceGUI renders this Python interface inside a pywebview "
                         "desktop window. The local server binds only to this computer.",
-                    ),
-                    (
-                        "Next task: Pydantic AI",
-                        "Give the next coding AI docs/NEXT_TASK.md. "
-                        "Replace the demo adapter without rebuilding this interface.",
                     ),
                 ):
                     with ui.column().classes("settings-block gap-2"):

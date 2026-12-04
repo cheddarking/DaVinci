@@ -14,7 +14,7 @@ playwright-report/
 !.env.example
 .DS_Store
 
-# Offline sandbox payloads are assembled locally, never tracked.
+# Large local assets and generated outputs are never tracked.
 .bundle-cache/
 .bundle-work/
 vendor/

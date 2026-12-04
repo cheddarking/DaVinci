@@ -1,7 +1,4 @@
-"""Provider-neutral boundary for the next task: a real Pydantic AI agent.
-
-The demo never calls a model or generates an image. Keep provider SDKs out of UI code.
-"""
+"""Provider-neutral assistant interface and deterministic demonstration implementation."""
 
 import asyncio
 from collections.abc import AsyncIterator
@@ -54,8 +51,6 @@ class DemoAgent:
             f"{request.settings.aspect_ratio} format.\n\n"
             "This is a demo response, not an AI result. "
             "The canvas displays bundled sample artwork; "
-            "it does not generate an image from your brief.\n\n"
-            "The next task is to connect a Pydantic AI agent "
-            "for real conversations and image tools.",
+            "it does not generate an image from your brief.",
         )
         yield AgentEvent("complete")

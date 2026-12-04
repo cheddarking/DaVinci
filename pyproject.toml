@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "davinci-studio"
 version = "0.1.0"
-description = "A lightweight Python desktop creative studio, ready for a Pydantic AI agent."
+description = "A lightweight Python creative desktop studio."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

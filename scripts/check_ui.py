@@ -104,7 +104,7 @@ def check() -> None:
                 page.get_by_role("button", name="Open in studio", exact=True).nth(2).click()
                 expect(page.locator(".art-title")).to_have_text("Chromatic bloom")
                 page.get_by_role("button", name="Settings", exact=True).click()
-                expect(page.get_by_text("Next task: Pydantic AI", exact=True)).to_be_visible()
+                expect(page.get_by_text("Agent connection", exact=True)).to_be_visible()
                 page.get_by_role("button", name="Studio", exact=True).click()
                 page.set_viewport_size({"width": 390, "height": 844})
                 expect(page.locator("textarea")).to_be_visible()
