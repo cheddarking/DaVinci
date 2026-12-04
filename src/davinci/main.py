@@ -4,10 +4,12 @@ import argparse
 import os
 import sys
 from multiprocessing import freeze_support
+from pathlib import Path
 
 from nicegui import app, ui
 
 from .art import ASSET_DIR
+from .paths import default_workspace, workspace_path
 from .ui import Studio
 
 
@@ -23,7 +25,21 @@ def main() -> None:
     parser.add_argument(
         "--software-rendering", action="store_true", help="Disable native GPU rendering"
     )
+    parser.add_argument("--workspace", type=Path, help="Open a persistent workspace directory")
+    parser.add_argument(
+        "--ephemeral", action="store_true", help="Use a private temporary workspace"
+    )
     args = parser.parse_args()
+    if args.workspace and args.ephemeral:
+        parser.error("Choose either --workspace or --ephemeral, not both.")
+    try:
+        workspace = (
+            workspace_path(args.workspace or default_workspace())
+            if args.workspace or (not args.browser and not args.ephemeral)
+            else None
+        )
+    except ValueError as error:
+        parser.error(str(error))
     if not args.browser and sys.platform.startswith("linux"):
         os.environ.setdefault("PYWEBVIEW_GUI", "qt")
         # WSLg's virtual GPU may not support QtWebEngine's Vulkan renderer.
@@ -36,7 +52,8 @@ def main() -> None:
 
     @ui.page("/")
     def index() -> None:
-        Studio()
+        ui.colors(primary="#6552c4", positive="#2f7e68", negative="#a33249")
+        Studio(workspace=workspace)
 
     ui.run(
         title="DaVinci",

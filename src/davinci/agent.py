@@ -19,16 +19,29 @@ class GenerationSettings:
 
 
 @dataclass(frozen=True)
+class AttachmentReference:
+    """Opaque attachment metadata; never a filesystem capability."""
+
+    id: str
+    name: str
+    mime_type: str
+    size: int
+
+
+@dataclass(frozen=True)
 class AgentRequest:
     conversation_id: str
     messages: tuple[Message, ...]
     settings: GenerationSettings
+    attachments: tuple[AttachmentReference, ...] = ()
 
 
 @dataclass(frozen=True)
 class AgentEvent:
-    kind: Literal["status", "text", "complete"]
+    kind: Literal["status", "text", "complete", "progress", "artifact", "error"]
     content: str = ""
+    progress: float | None = None
+    artifact_id: str | None = None
 
 
 class AgentAdapter(Protocol):

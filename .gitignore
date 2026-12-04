@@ -25,3 +25,17 @@ models/
 *.tar.gz
 *.so
 *.so.*
+
+# Private workspace data and credentials must never enter source uploads.
+.davinci/
+workspace-data/
+*.sqlite3
+*.sqlite3-*
+*.db
+/preferences.json
+/presets.json
+/runs.json
+*.pem
+*.key
+credentials.json
+service-account*.json

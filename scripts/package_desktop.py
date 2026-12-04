@@ -13,6 +13,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--onefile", action="store_true", help="Use a single-file bundle")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--replace", action="store_true", help="Replace the existing generated app bundle"
+    )
     args = parser.parse_args()
     packager = shutil.which("nicegui-pack")
     if packager is None:
@@ -28,6 +31,8 @@ def main() -> None:
     ]
     if args.dry_run:
         command.append("--dry-run")
+    if args.replace:
+        command.append("--noconfirm")
     command.append(str(ROOT / "desktop_entry.py"))
     subprocess.run(command, cwd=ROOT, check=True)
 

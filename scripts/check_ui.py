@@ -5,6 +5,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -42,9 +43,16 @@ def check() -> None:
                     time.sleep(0.15)
             else:
                 raise RuntimeError("App startup timed out")
-            with sync_playwright() as playwright:
+            with (
+                tempfile.TemporaryDirectory(
+                    prefix="davinci-downloads-", dir=Path.home()
+                ) as downloads,
+                sync_playwright() as playwright,
+            ):
                 executable = os.getenv("DAVINCI_TEST_CHROMIUM") or shutil.which("chromium")
-                browser = playwright.chromium.launch(executable_path=executable)
+                browser = playwright.chromium.launch(
+                    executable_path=executable, downloads_path=downloads
+                )
                 page = browser.new_page(viewport={"width": 1380, "height": 900})
                 errors: list[str] = []
                 page.on("pageerror", lambda error: errors.append(str(error)))

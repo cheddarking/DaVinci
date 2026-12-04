@@ -38,9 +38,9 @@ def main() -> None:
     )
     args = parser.parse_args()
     command = (
-        [str(args.executable.resolve()), "--software-rendering"]
+        [str(args.executable.resolve()), "--software-rendering", "--ephemeral"]
         if args.executable
-        else [sys.executable, "-m", "davinci.main", "--software-rendering"]
+        else [sys.executable, "-m", "davinci.main", "--software-rendering", "--ephemeral"]
     )
     output = ROOT / "test-results"
     output.mkdir(exist_ok=True)
